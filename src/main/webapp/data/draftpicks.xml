@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pick id format: DP + season + R + round + original team, e.g. DP2027R1PIT
+     Two picks start out already traded: DP2027R2PIT (now CIN) and DP2028R1CLE (now BAL). -->
+<pick:picks xmlns:pick="http://nflroster.example/picks"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://nflroster.example/picks draftpicks.xsd">
+
+   <!-- 2027 -->
+   <pick:pick id="DP2027R1BAL" originalTeam="BAL" currentTeam="BAL"><pick:season>2027</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2027R2BAL" originalTeam="BAL" currentTeam="BAL"><pick:season>2027</pick:season><pick:round>2</pick:round></pick:pick>
+   <pick:pick id="DP2027R1CIN" originalTeam="CIN" currentTeam="CIN"><pick:season>2027</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2027R2CIN" originalTeam="CIN" currentTeam="CIN"><pick:season>2027</pick:season><pick:round>2</pick:round></pick:pick>
+   <pick:pick id="DP2027R1CLE" originalTeam="CLE" currentTeam="CLE"><pick:season>2027</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2027R2CLE" originalTeam="CLE" currentTeam="CLE"><pick:season>2027</pick:season><pick:round>2</pick:round></pick:pick>
+   <pick:pick id="DP2027R1PIT" originalTeam="PIT" currentTeam="PIT"><pick:season>2027</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2027R2PIT" originalTeam="PIT" currentTeam="CIN"><pick:season>2027</pick:season><pick:round>2</pick:round></pick:pick>
+
+   <!-- 2028 -->
+   <pick:pick id="DP2028R1BAL" originalTeam="BAL" currentTeam="BAL"><pick:season>2028</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2028R2BAL" originalTeam="BAL" currentTeam="BAL"><pick:season>2028</pick:season><pick:round>2</pick:round></pick:pick>
+   <pick:pick id="DP2028R1CIN" originalTeam="CIN" currentTeam="CIN"><pick:season>2028</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2028R2CIN" originalTeam="CIN" currentTeam="CIN"><pick:season>2028</pick:season><pick:round>2</pick:round></pick:pick>
+   <pick:pick id="DP2028R1CLE" originalTeam="CLE" currentTeam="BAL"><pick:season>2028</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2028R2CLE" originalTeam="CLE" currentTeam="CLE"><pick:season>2028</pick:season><pick:round>2</pick:round></pick:pick>
+   <pick:pick id="DP2028R1PIT" originalTeam="PIT" currentTeam="PIT"><pick:season>2028</pick:season><pick:round>1</pick:round></pick:pick>
+   <pick:pick id="DP2028R2PIT" originalTeam="PIT" currentTeam="PIT"><pick:season>2028</pick:season><pick:round>2</pick:round></pick:pick>
+
+</pick:picks>

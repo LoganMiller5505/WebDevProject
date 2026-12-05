@@ -1,0 +1,5 @@
+body     { font-family: Arial, sans-serif; margin: 2rem; color: #1d2733; }
+h1       { color: #0c2340; }
+.warn    { color: #c0392b; font-weight: bold; }
+.header  { border-bottom: 2px solid #0c2340; margin-bottom: 1rem; padding-bottom: .5rem; }
+.footer  { border-top: 1px solid #ccc; margin-top: 2rem; padding-top: .5rem; color: #666; font-size: .85rem; }

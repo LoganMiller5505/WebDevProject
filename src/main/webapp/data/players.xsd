@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:player="http://nflroster.example/players"
+           targetNamespace="http://nflroster.example/players"
+           elementFormDefault="qualified">
+
+   <!-- playerIDType - P followed by 3 digits (e.g. P001) -->
+   <xs:simpleType name="playerIDType">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="P\d{3}"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- teamCodeType - 3 uppercase letters (e.g. PIT) -->
+   <xs:simpleType name="teamCodeType">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="[A-Z]{3}"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- positionType - restricted to the football position codes -->
+   <xs:simpleType name="positionType">
+      <xs:restriction base="xs:string">
+         <xs:enumeration value="QB"/>
+         <xs:enumeration value="RB"/>
+         <xs:enumeration value="WR"/>
+         <xs:enumeration value="TE"/>
+         <xs:enumeration value="OL"/>
+         <xs:enumeration value="DL"/>
+         <xs:enumeration value="LB"/>
+         <xs:enumeration value="CB"/>
+         <xs:enumeration value="S"/>
+         <xs:enumeration value="K"/>
+         <xs:enumeration value="P"/>
+         <xs:enumeration value="LS"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- jerseyType - a whole number from 0 to 99 -->
+   <xs:simpleType name="jerseyType">
+      <xs:restriction base="xs:integer">
+         <xs:minInclusive value="0"/>
+         <xs:maxInclusive value="99"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- contractYearsType - contract length above 0 (1 to 10 years) -->
+   <xs:simpleType name="contractYearsType">
+      <xs:restriction base="xs:integer">
+         <xs:minInclusive value="1"/>
+         <xs:maxInclusive value="10"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- salaryType - annual cap hit in whole dollars, above 0 -->
+   <xs:simpleType name="salaryType">
+      <xs:restriction base="xs:integer">
+         <xs:minExclusive value="0"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- textType - a string that is not empty (1 to 50 characters) -->
+   <xs:simpleType name="textType">
+      <xs:restriction base="xs:string">
+         <xs:minLength value="1"/>
+         <xs:maxLength value="50"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- <players> root element - a sequence of zero or more <player> elements.
+        The unique rule stops two players from having the same id. -->
+   <xs:element name="players">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element ref="player:player" minOccurs="0" maxOccurs="unbounded"/>
+         </xs:sequence>
+      </xs:complexType>
+      <xs:unique name="uniquePlayerId">
+         <xs:selector xpath="player:player"/>
+         <xs:field xpath="@id"/>
+      </xs:unique>
+   </xs:element>
+
+   <!-- <player> element:
+          sequence of name, position, jersey, height (inches), weight (pounds),
+          college, contractYears, salary
+          attributes: id (required, playerIDType) and team (required, teamCodeType) -->
+   <xs:element name="player">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element name="name" type="player:textType"/>
+            <xs:element name="position" type="player:positionType"/>
+            <xs:element name="jersey" type="player:jerseyType"/>
+            <xs:element name="height" type="xs:positiveInteger"/>
+            <xs:element name="weight" type="xs:positiveInteger"/>
+            <xs:element name="college" type="player:textType"/>
+            <xs:element name="contractYears" type="player:contractYearsType"/>
+            <xs:element name="salary" type="player:salaryType"/>
+         </xs:sequence>
+         <xs:attribute name="id" type="player:playerIDType" use="required"/>
+         <xs:attribute name="team" type="player:teamCodeType" use="required"/>
+      </xs:complexType>
+   </xs:element>
+
+</xs:schema>

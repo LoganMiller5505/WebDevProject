@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logan Miller, 12/5/2026 -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!-- Fake value of $140,000,000 since we're using limited, seeded roster info -->
+    <context-param>
+        <param-name>salaryCap</param-name>
+        <param-value>140000000</param-value>
+    </context-param>
+
+    <!-- We might not end up needing this since its dummy data anyways -->
+    <context-param>
+        <param-name>maxRosterSize</param-name>
+        <param-value>53</param-value>
+    </context-param>
+
+    <!-- Placeholder pages for now -->
+    <servlet>
+        <servlet-name>TeamsPage</servlet-name>
+        <jsp-file>/teams.jsp</jsp-file>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TeamsPage</servlet-name>
+        <url-pattern>/teams</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CapReportPage</servlet-name>
+        <jsp-file>/capReport.jsp</jsp-file>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CapReportPage</servlet-name>
+        <url-pattern>/capReport</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LoginPage</servlet-name>
+        <jsp-file>/login.jsp</jsp-file>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginPage</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- 30 minute timeout -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- Redirects to teams right away -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error_404.jsp</location>
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/error_java.jsp</location>
+    </error-page>
+
+</web-app>

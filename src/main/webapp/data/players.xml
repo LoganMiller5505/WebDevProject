@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Real players on their teams as of December 2026.
+     salary = the real contract's average per year (rounded), contractYears = years left counting 2026.
+
+     Seed totals with the $140,000,000 demo cap (salaryCap in web.xml):
+        BAL $175,100,000 (over)   CIN $145,787,000 (over)
+        PIT $129,050,000          CLE $86,900,000
+     Demo: trading Tee Higgins (P009, $28,750,000) from CIN to PIT puts PIT over the cap and CIN under it. -->
+<player:players xmlns:player="http://nflroster.example/players"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="http://nflroster.example/players players.xsd">
+
+    <!-- ===== Baltimore (BAL) ===== -->
+    <player:player id="P001" team="BAL">
+        <player:name>Lamar Jackson</player:name>
+        <player:position>QB</player:position>
+        <player:jersey>8</player:jersey>
+        <player:height>74</player:height>
+        <player:weight>205</player:weight>
+        <player:college>Louisville</player:college>
+        <player:contractYears>2</player:contractYears>
+        <player:salary>52000000</player:salary>
+    </player:player>
+    <player:player id="P002" team="BAL">
+        <player:name>Derrick Henry</player:name>
+        <player:position>RB</player:position>
+        <player:jersey>22</player:jersey>
+        <player:height>75</player:height>
+        <player:weight>247</player:weight>
+        <player:college>Alabama</player:college>
+        <player:contractYears>2</player:contractYears>
+        <player:salary>15000000</player:salary>
+    </player:player>
+    <player:player id="P003" team="BAL">
+        <player:name>Trey Hendrickson</player:name>
+        <player:position>DL</player:position>
+        <player:jersey>91</player:jersey>
+        <player:height>76</player:height>
+        <player:weight>270</player:weight>
+        <player:college>Florida Atlantic</player:college>
+        <player:contractYears>4</player:contractYears>
+        <player:salary>28000000</player:salary>
+    </player:player>
+    <player:player id="P004" team="BAL">
+        <player:name>Zay Flowers</player:name>
+        <player:position>WR</player:position>
+        <player:jersey>4</player:jersey>
+        <player:height>69</player:height>
+        <player:weight>182</player:weight>
+        <player:college>Boston College</player:college>
+        <player:contractYears>5</player:contractYears>
+        <player:salary>35000000</player:salary>
+    </player:player>
+    <player:player id="P005" team="BAL">
+        <player:name>Roquan Smith</player:name>
+        <player:position>LB</player:position>
+        <player:jersey>0</player:jersey>
+        <player:height>73</player:height>
+        <player:weight>232</player:weight>
+        <player:college>Georgia</player:college>
+        <player:contractYears>2</player:contractYears>
+        <player:salary>20000000</player:salary>
+    </player:player>
+    <player:player id="P006" team="BAL">
+        <player:name>Kyle Hamilton</player:name>
+        <player:position>S</player:position>
+        <player:jersey>14</player:jersey>
+        <player:height>76</player:height>
+        <player:weight>220</player:weight>
+        <player:college>Notre Dame</player:college>
+        <player:contractYears>5</player:contractYears>
+        <player:salary>25100000</player:salary>
+    </player:player>
+
+    <!-- ===== Cincinnati (CIN) ===== -->
+    <player:player id="P007" team="CIN">
+        <player:name>Joe Burrow</player:name>
+        <player:position>QB</player:position>
+        <player:jersey>9</player:jersey>
+        <player:height>76</player:height>
+        <player:weight>221</player:weight>
+        <player:college>LSU</player:college>
+        <player:contractYears>4</player:contractYears>
+        <player:salary>55000000</player:salary>
+    </player:player>
+    <player:player id="P008" team="CIN">
+        <player:name>Ja'Marr Chase</player:name>
+        <player:position>WR</player:position>
+        <player:jersey>1</player:jersey>
+        <player:height>72</player:height>
+        <player:weight>201</player:weight>
+        <player:college>LSU</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>40250000</player:salary>
+    </player:player>
+    <player:player id="P009" team="CIN">
+        <player:name>Tee Higgins</player:name>
+        <player:position>WR</player:position>
+        <player:jersey>5</player:jersey>
+        <player:height>76</player:height>
+        <player:weight>219</player:weight>
+        <player:college>Clemson</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>28750000</player:salary>
+    </player:player>
+    <player:player id="P010" team="CIN">
+        <player:name>Shemar Stewart</player:name>
+        <player:position>DL</player:position>
+        <player:jersey>94</player:jersey>
+        <player:height>77</player:height>
+        <player:weight>290</player:weight>
+        <player:college>Texas A&amp;M</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>4742000</player:salary>
+    </player:player>
+    <player:player id="P011" team="CIN">
+        <player:name>Orlando Brown Jr.</player:name>
+        <player:position>OL</player:position>
+        <player:jersey>78</player:jersey>
+        <player:height>80</player:height>
+        <player:weight>345</player:weight>
+        <player:college>Oklahoma</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>16000000</player:salary>
+    </player:player>
+    <player:player id="P012" team="CIN">
+        <player:name>Chase Brown</player:name>
+        <player:position>RB</player:position>
+        <player:jersey>30</player:jersey>
+        <player:height>70</player:height>
+        <player:weight>209</player:weight>
+        <player:college>Illinois</player:college>
+        <player:contractYears>1</player:contractYears>
+        <player:salary>1045000</player:salary>
+    </player:player>
+
+    <!-- ===== Cleveland (CLE) ===== -->
+    <player:player id="P013" team="CLE">
+        <player:name>Shedeur Sanders</player:name>
+        <player:position>QB</player:position>
+        <player:jersey>12</player:jersey>
+        <player:height>73</player:height>
+        <player:weight>215</player:weight>
+        <player:college>Colorado</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>1150000</player:salary>
+    </player:player>
+    <player:player id="P014" team="CLE">
+        <player:name>Myles Garrett</player:name>
+        <player:position>DL</player:position>
+        <player:jersey>95</player:jersey>
+        <player:height>76</player:height>
+        <player:weight>272</player:weight>
+        <player:college>Texas A&amp;M</player:college>
+        <player:contractYears>5</player:contractYears>
+        <player:salary>40000000</player:salary>
+    </player:player>
+    <player:player id="P015" team="CLE">
+        <player:name>Denzel Ward</player:name>
+        <player:position>CB</player:position>
+        <player:jersey>21</player:jersey>
+        <player:height>71</player:height>
+        <player:weight>190</player:weight>
+        <player:college>Ohio State</player:college>
+        <player:contractYears>2</player:contractYears>
+        <player:salary>20100000</player:salary>
+    </player:player>
+    <player:player id="P016" team="CLE">
+        <player:name>Jerry Jeudy</player:name>
+        <player:position>WR</player:position>
+        <player:jersey>3</player:jersey>
+        <player:height>73</player:height>
+        <player:weight>193</player:weight>
+        <player:college>Alabama</player:college>
+        <player:contractYears>2</player:contractYears>
+        <player:salary>17500000</player:salary>
+    </player:player>
+    <player:player id="P017" team="CLE">
+        <player:name>Harold Fannin Jr.</player:name>
+        <player:position>TE</player:position>
+        <player:jersey>44</player:jersey>
+        <player:height>75</player:height>
+        <player:weight>241</player:weight>
+        <player:college>Bowling Green</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>1650000</player:salary>
+    </player:player>
+    <player:player id="P018" team="CLE">
+        <player:name>Quincy Williams</player:name>
+        <player:position>LB</player:position>
+        <player:jersey>5</player:jersey>
+        <player:height>71</player:height>
+        <player:weight>225</player:weight>
+        <player:college>Murray State</player:college>
+        <player:contractYears>2</player:contractYears>
+        <player:salary>6500000</player:salary>
+    </player:player>
+
+    <!-- ===== Pittsburgh (PIT) ===== -->
+    <player:player id="P019" team="PIT">
+        <player:name>Mason Rudolph</player:name>
+        <player:position>QB</player:position>
+        <player:jersey>2</player:jersey>
+        <player:height>77</player:height>
+        <player:weight>235</player:weight>
+        <player:college>Oklahoma State</player:college>
+        <player:contractYears>1</player:contractYears>
+        <player:salary>3750000</player:salary>
+    </player:player>
+    <player:player id="P020" team="PIT">
+        <player:name>T.J. Watt</player:name>
+        <player:position>LB</player:position>
+        <player:jersey>90</player:jersey>
+        <player:height>76</player:height>
+        <player:weight>252</player:weight>
+        <player:college>Wisconsin</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>41000000</player:salary>
+    </player:player>
+    <player:player id="P021" team="PIT">
+        <player:name>DK Metcalf</player:name>
+        <player:position>WR</player:position>
+        <player:jersey>4</player:jersey>
+        <player:height>76</player:height>
+        <player:weight>235</player:weight>
+        <player:college>Ole Miss</player:college>
+        <player:contractYears>4</player:contractYears>
+        <player:salary>33000000</player:salary>
+    </player:player>
+    <player:player id="P022" team="PIT">
+        <player:name>Cameron Heyward</player:name>
+        <player:position>DL</player:position>
+        <player:jersey>97</player:jersey>
+        <player:height>77</player:height>
+        <player:weight>295</player:weight>
+        <player:college>Ohio State</player:college>
+        <player:contractYears>2</player:contractYears>
+        <player:salary>18000000</player:salary>
+    </player:player>
+    <player:player id="P023" team="PIT">
+        <player:name>Jalen Ramsey</player:name>
+        <player:position>CB</player:position>
+        <player:jersey>5</player:jersey>
+        <player:height>73</player:height>
+        <player:weight>208</player:weight>
+        <player:college>Florida State</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>21200000</player:salary>
+    </player:player>
+    <player:player id="P024" team="PIT">
+        <player:name>Pat Freiermuth</player:name>
+        <player:position>TE</player:position>
+        <player:jersey>88</player:jersey>
+        <player:height>77</player:height>
+        <player:weight>251</player:weight>
+        <player:college>Penn State</player:college>
+        <player:contractYears>3</player:contractYears>
+        <player:salary>12100000</player:salary>
+    </player:player>
+
+</player:players>

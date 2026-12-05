@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="capReport.xsl"?>
+<!-- Teams, only includes AFCN for simplicity and scope. -->
+<team:teams xmlns:team="http://nflroster.example/teams"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://nflroster.example/teams teams.xsd">
+
+   <team:team id="BAL">
+      <team:city>Baltimore</team:city>
+      <team:name>Ravens</team:name>
+      <team:conference>AFC</team:conference>
+      <team:division>North</team:division>
+   </team:team>
+
+   <team:team id="CIN">
+      <team:city>Cincinnati</team:city>
+      <team:name>Bengals</team:name>
+      <team:conference>AFC</team:conference>
+      <team:division>North</team:division>
+   </team:team>
+
+   <team:team id="CLE">
+      <team:city>Cleveland</team:city>
+      <team:name>Browns</team:name>
+      <team:conference>AFC</team:conference>
+      <team:division>North</team:division>
+   </team:team>
+
+   <team:team id="PIT">
+      <team:city>Pittsburgh</team:city>
+      <team:name>Steelers</team:name>
+      <team:conference>AFC</team:conference>
+      <team:division>North</team:division>
+   </team:team>
+
+</team:teams>

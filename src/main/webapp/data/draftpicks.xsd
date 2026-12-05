@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pick="http://nflroster.example/picks"
+           targetNamespace="http://nflroster.example/picks"
+           elementFormDefault="qualified">
+
+   <!-- pickIDType - DP + season + R + round + original team (e.g. DP2027R1PIT) -->
+   <xs:simpleType name="pickIDType">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="DP\d{4}R[1-7][A-Z]{3}"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- teamCodeType - 3 uppercase letters (e.g. PIT) -->
+   <xs:simpleType name="teamCodeType">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="[A-Z]{3}"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- seasonType - a real upcoming draft year (2026 to 2035) -->
+   <xs:simpleType name="seasonType">
+      <xs:restriction base="xs:integer">
+         <xs:minInclusive value="2026"/>
+         <xs:maxInclusive value="2035"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- roundType - the draft has 7 rounds -->
+   <xs:simpleType name="roundType">
+      <xs:restriction base="xs:integer">
+         <xs:minInclusive value="1"/>
+         <xs:maxInclusive value="7"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- <picks> root element - a sequence of zero or more <pick> elements.
+        The unique rule stops two picks from having the same id. -->
+   <xs:element name="picks">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element ref="pick:pick" minOccurs="0" maxOccurs="unbounded"/>
+         </xs:sequence>
+      </xs:complexType>
+      <xs:unique name="uniquePickId">
+         <xs:selector xpath="pick:pick"/>
+         <xs:field xpath="@id"/>
+      </xs:unique>
+   </xs:element>
+
+   <!-- <pick> element:
+          sequence of season and round
+          attributes: id (required, pickIDType), originalTeam and currentTeam
+          (required, teamCodeType) -->
+   <xs:element name="pick">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element name="season" type="pick:seasonType"/>
+            <xs:element name="round" type="pick:roundType"/>
+         </xs:sequence>
+         <xs:attribute name="id" type="pick:pickIDType" use="required"/>
+         <xs:attribute name="originalTeam" type="pick:teamCodeType" use="required"/>
+         <xs:attribute name="currentTeam" type="pick:teamCodeType" use="required"/>
+      </xs:complexType>
+   </xs:element>
+
+</xs:schema>

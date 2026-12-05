@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:team="http://nflroster.example/teams"
+           targetNamespace="http://nflroster.example/teams"
+           elementFormDefault="qualified">
+
+   <!-- teamCodeType - 3 uppercase letters (e.g. PIT) -->
+   <xs:simpleType name="teamCodeType">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="[A-Z]{3}"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- conferenceType - AFC or NFC -->
+   <xs:simpleType name="conferenceType">
+      <xs:restriction base="xs:string">
+         <xs:enumeration value="AFC"/>
+         <xs:enumeration value="NFC"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- divisionType - East, North, South or West -->
+   <xs:simpleType name="divisionType">
+      <xs:restriction base="xs:string">
+         <xs:enumeration value="East"/>
+         <xs:enumeration value="North"/>
+         <xs:enumeration value="South"/>
+         <xs:enumeration value="West"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- textType - a string that is not empty (1 to 50 characters) -->
+   <xs:simpleType name="textType">
+      <xs:restriction base="xs:string">
+         <xs:minLength value="1"/>
+         <xs:maxLength value="50"/>
+      </xs:restriction>
+   </xs:simpleType>
+
+   <!-- <teams> root element - a sequence of one or more <team> elements.
+        The unique rule stops two teams from having the same id. -->
+   <xs:element name="teams">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element ref="team:team" maxOccurs="unbounded"/>
+         </xs:sequence>
+      </xs:complexType>
+      <xs:unique name="uniqueTeamId">
+         <xs:selector xpath="team:team"/>
+         <xs:field xpath="@id"/>
+      </xs:unique>
+   </xs:element>
+
+   <!-- <team> element - city, name, conference, division, plus a required id -->
+   <xs:element name="team">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element name="city" type="team:textType"/>
+            <xs:element name="name" type="team:textType"/>
+            <xs:element name="conference" type="team:conferenceType"/>
+            <xs:element name="division" type="team:divisionType"/>
+         </xs:sequence>
+         <xs:attribute name="id" type="team:teamCodeType" use="required"/>
+      </xs:complexType>
+   </xs:element>
+
+</xs:schema>

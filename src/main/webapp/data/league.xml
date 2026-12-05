@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Pulls teams.xml, players.xml and draftpicks.xml into this one document so ID/IDREF can check the links between them.
+     A DTD is NOT namespace-aware, so the prefixed names (team:*, player:*, pick:*) and
+     the xmlns:team / xmlns:player / xmlns:pick attributes are declared literally. -->
+<!DOCTYPE league [
+
+   <!-- general entities for reused text -->
+   <!ENTITY leagueName "NFL Roster Updater">
+   <!ENTITY copyright "Copyright 2026 Logan Miller and Brady Bowers">
+
+   <!-- external parsed entities that read the three data files into this document -->
+   <!ENTITY teamsDoc SYSTEM "teams.xml">
+   <!ENTITY playersDoc SYSTEM "players.xml">
+   <!ENTITY picksDoc SYSTEM "draftpicks.xml">
+
+   <!-- teams (team:*) -->
+   <!ELEMENT team:teams (team:team+)>
+   <!ATTLIST team:teams
+      xmlns:team CDATA #FIXED "http://nflroster.example/teams"
+      xmlns:xsi CDATA #IMPLIED
+      xsi:schemaLocation CDATA #IMPLIED>
+   <!ELEMENT team:team (team:city, team:name, team:conference, team:division)>
+   <!ATTLIST team:team id ID #REQUIRED>
+   <!ELEMENT team:city (#PCDATA)>
+   <!ELEMENT team:name (#PCDATA)>
+   <!ELEMENT team:conference (#PCDATA)>
+   <!ELEMENT team:division (#PCDATA)>
+
+   <!-- players (player:*) -->
+   <!ELEMENT player:players (player:player*)>
+   <!ATTLIST player:players
+      xmlns:player CDATA #FIXED "http://nflroster.example/players"
+      xmlns:xsi CDATA #IMPLIED
+      xsi:schemaLocation CDATA #IMPLIED>
+   <!ELEMENT player:player (player:name, player:position, player:jersey, player:height,
+                            player:weight, player:college, player:contractYears, player:salary)>
+   <!ATTLIST player:player id ID #REQUIRED team IDREF #REQUIRED>
+   <!ELEMENT player:name (#PCDATA)>
+   <!ELEMENT player:position (#PCDATA)>
+   <!ELEMENT player:jersey (#PCDATA)>
+   <!ELEMENT player:height (#PCDATA)>
+   <!ELEMENT player:weight (#PCDATA)>
+   <!ELEMENT player:college (#PCDATA)>
+   <!ELEMENT player:contractYears (#PCDATA)>
+   <!ELEMENT player:salary (#PCDATA)>
+
+   <!-- draft picks (pick:*) -->
+   <!ELEMENT pick:picks (pick:pick*)>
+   <!ATTLIST pick:picks
+      xmlns:pick CDATA #FIXED "http://nflroster.example/picks"
+      xmlns:xsi CDATA #IMPLIED
+      xsi:schemaLocation CDATA #IMPLIED>
+   <!ELEMENT pick:pick (pick:season, pick:round)>
+   <!ATTLIST pick:pick id ID #REQUIRED originalTeam IDREF #REQUIRED currentTeam IDREF #REQUIRED>
+   <!ELEMENT pick:season (#PCDATA)>
+   <!ELEMENT pick:round (#PCDATA)>
+
+   <!-- the master elements -->
+   <!ELEMENT league (header, team:teams, player:players, pick:picks)>
+   <!ELEMENT header (title, notice)>
+   <!ELEMENT title (#PCDATA)>
+   <!ELEMENT notice (#PCDATA)>
+
+]>
+<league>
+   <header>
+      <title>&leagueName; League File</title>
+      <notice>&copyright;</notice>
+   </header>
+   &teamsDoc;
+   &playersDoc;
+   &picksDoc;
+</league>

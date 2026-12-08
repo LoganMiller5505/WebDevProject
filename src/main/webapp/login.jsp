@@ -11,7 +11,6 @@
 
     private static String trim(String s) { return s == null ? "" : s.trim(); }
 
-    /** HMAC-SHA256 of data, as hex. Used to sign the remember-me cookie so it can't be forged. */
     private static String sign(String data, String secret) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
@@ -56,8 +55,6 @@
 <%
     request.setCharacterEncoding("UTF-8");
 
-    // Credentials and the cookie-signing secret come from <context-param>s in web.xml.
-    // The defaults below only exist so the demo works before you add them.
     String cfgUser = application.getInitParameter("commissionerUser");
     String cfgPass = application.getInitParameter("commissionerPassword");
     String secret  = application.getInitParameter("rememberSecret");

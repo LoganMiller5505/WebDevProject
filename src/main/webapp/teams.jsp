@@ -275,7 +275,14 @@
     boolean actionFailed = false;
 
     // ----- handle a submitted action (POST), then redirect so a refresh can't repeat it -----
+    // Only the logged-in commissioner can add, drop or trade.
+    boolean loggedIn = session.getAttribute("commissioner") != null;
     if ("POST".equalsIgnoreCase(request.getMethod())) {
+        if (!loggedIn) {
+            response.sendRedirect(request.getContextPath() + "/login?next="
+                    + URLEncoder.encode("teams?team=" + selected, StandardCharsets.UTF_8));
+            return;
+        }
         try {
             String result;
             synchronized (application) {
@@ -396,10 +403,15 @@
     </h2>
     <p><%= esc(val(selectedTeam, "conference")) %> &ndash; <%= esc(val(selectedTeam, "division")) %></p>
 
-    <p>
-        <button type="button" onclick="setMode('roster')">Drop / Add players</button>
-        <button type="button" onclick="setMode('trade')">Trade</button>
-    </p>
+    <% if (loggedIn) { %>
+        <p>
+            <button type="button" onclick="setMode('roster')">Drop / Add players</button>
+            <button type="button" onclick="setMode('trade')">Trade</button>
+        </p>
+    <% } else { %>
+        <p><em><a href="<%= response.encodeURL("login?next=teams?team=" + esc(selected)) %>">Log in</a>
+            to add, drop, or trade players.</em></p>
+    <% } %>
 
     <!-- ===== Drop / Add panel (hidden until its button is clicked) ===== -->
     <div class="manage-panel panel-roster">
